@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +14,7 @@
             margin: 0;
             padding: 0;
         }
+
         body {
             font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
             background: #f1f5f9;
@@ -20,10 +22,12 @@
             padding: 20px;
             min-height: 100vh;
         }
+
         button {
             cursor: pointer;
             font: inherit;
         }
+
         input,
         select {
             font: inherit;
@@ -39,6 +43,7 @@
             overflow: hidden;
             padding: 24px 28px 32px;
         }
+
         .app-header {
             display: flex;
             justify-content: space-between;
@@ -49,6 +54,7 @@
             padding-bottom: 16px;
             border-bottom: 2px solid #e9edf2;
         }
+
         .app-header h1 {
             font-size: 24px;
             font-weight: 700;
@@ -57,6 +63,7 @@
             gap: 10px;
             color: #0f172a;
         }
+
         .app-header h1 span {
             background: #2563eb;
             color: #fff;
@@ -66,12 +73,14 @@
             border-radius: 30px;
             letter-spacing: 0.3px;
         }
+
         .header-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             align-items: center;
         }
+
         .header-actions .badge {
             background: #e9edf2;
             padding: 4px 14px;
@@ -95,49 +104,61 @@
             background: #f1f5f9;
             color: #1e293b;
         }
+
         .btn:hover {
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
         }
+
         .btn-primary {
             background: #2563eb;
             color: #fff;
         }
+
         .btn-primary:hover {
             background: #1d4ed8;
         }
+
         .btn-success {
             background: #16a34a;
             color: #fff;
         }
+
         .btn-success:hover {
             background: #15803d;
         }
+
         .btn-danger {
             background: #dc2626;
             color: #fff;
         }
+
         .btn-danger:hover {
             background: #b91c1c;
         }
+
         .btn-outline {
             background: transparent;
             border: 2px solid #d1d9e6;
             color: #1e293b;
         }
+
         .btn-outline:hover {
             border-color: #94a3b8;
             background: #f8fafc;
         }
+
         .btn-sm {
             padding: 5px 12px;
             font-size: 12px;
             border-radius: 20px;
         }
+
         .btn-icon {
             padding: 6px 10px;
             border-radius: 30px;
         }
+
         .btn:disabled {
             opacity: 0.5;
             pointer-events: none;
@@ -155,17 +176,20 @@
             border-radius: 16px;
             border: 1px solid #e9edf2;
         }
+
         .toolbar .group {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             align-items: center;
         }
+
         .toolbar .group+.group {
             margin-left: 6px;
             padding-left: 14px;
             border-left: 2px solid #e2e8f0;
         }
+
         .toolbar input,
         .toolbar select {
             padding: 7px 14px;
@@ -177,21 +201,26 @@
             transition: border 0.15s;
             min-width: 130px;
         }
+
         .toolbar input:focus,
         .toolbar select:focus {
             border-color: #2563eb;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
+
         .toolbar input::placeholder {
             color: #94a3b8;
         }
+
         .toolbar .search-wrap {
             position: relative;
         }
+
         .toolbar .search-wrap input {
             padding-left: 34px;
             min-width: 180px;
         }
+
         .toolbar .search-wrap .icon {
             position: absolute;
             left: 12px;
@@ -206,6 +235,7 @@
             position: relative;
             z-index: 1000;
         }
+
         .dropdown-btn {
             display: inline-flex;
             align-items: center;
@@ -219,10 +249,13 @@
             transition: all 0.15s;
             min-width: 130px;
         }
-        .dropdown-btn:hover, .dropdown-btn.active {
+
+        .dropdown-btn:hover,
+        .dropdown-btn.active {
             border-color: #2563eb;
             background: #f8fafc;
         }
+
         .dropdown-btn .count {
             background: #2563eb;
             color: #fff;
@@ -231,6 +264,7 @@
             font-size: 11px;
             font-weight: 600;
         }
+
         .dropdown-menu {
             position: absolute;
             top: calc(100% + 8px);
@@ -247,9 +281,11 @@
             overflow-y: auto;
             display: none;
         }
+
         .dropdown-menu.active {
             display: block;
         }
+
         .dropdown-menu h4 {
             font-size: 13px;
             font-weight: 600;
@@ -258,11 +294,13 @@
             padding-bottom: 8px;
             border-bottom: 1px solid #e9edf2;
         }
+
         .dropdown-menu .checkbox-group {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
+
         .dropdown-menu .checkbox-item {
             display: flex;
             align-items: center;
@@ -271,14 +309,17 @@
             color: #475569;
             cursor: pointer;
         }
+
         .dropdown-menu .checkbox-item:hover {
             color: #1e293b;
         }
+
         .dropdown-menu .checkbox-item input {
             width: 16px;
             height: 16px;
             cursor: pointer;
         }
+
         .dropdown-menu .checkbox-item .subject-tag {
             font-size: 10px;
             padding: 2px 6px;
@@ -287,6 +328,7 @@
             color: #64748b;
             margin-left: auto;
         }
+
         .dropdown-menu .actions {
             display: flex;
             gap: 8px;
@@ -294,6 +336,7 @@
             padding-top: 10px;
             border-top: 1px solid #e9edf2;
         }
+
         .dropdown-menu .actions button {
             flex: 1;
             padding: 6px 12px;
@@ -311,15 +354,18 @@
             color: #475569;
             border-bottom: 1px solid #e9edf2;
         }
+
         .stats .stat {
             display: flex;
             align-items: center;
             gap: 6px;
         }
+
         .stats .stat strong {
             color: #0f172a;
             font-weight: 600;
         }
+
         .stats .stat .dot {
             display: inline-block;
             width: 12px;
@@ -327,12 +373,15 @@
             border-radius: 30px;
             margin-right: 4px;
         }
+
         .stats .stat .dot.green {
             background: #22c55e;
         }
+
         .stats .stat .dot.red {
             background: #ef4444;
         }
+
         .stats .stat .dot.gray {
             background: #cbd5e1;
         }
@@ -346,12 +395,14 @@
             max-height: 70vh;
             position: relative;
         }
+
         .grid-wrap table {
             width: 100%;
             border-collapse: collapse;
             font-size: 13px;
             min-width: 600px;
         }
+
         .grid-wrap th,
         .grid-wrap td {
             padding: 6px 8px;
@@ -361,6 +412,7 @@
             vertical-align: middle;
             white-space: nowrap;
         }
+
         .grid-wrap th {
             background: #f8fafc;
             font-weight: 600;
@@ -371,6 +423,7 @@
             box-shadow: 0 1px 0 #e9edf2;
             padding: 8px 6px;
         }
+
         .grid-wrap th:first-child,
         .grid-wrap td:first-child {
             position: sticky;
@@ -385,23 +438,28 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
         .grid-wrap th:first-child {
             background: #f8fafc;
             z-index: 11;
             min-width: 140px;
             max-width: 200px;
         }
+
         .grid-wrap td:first-child {
             font-weight: 500;
             font-size: 12.5px;
             background: #fafcfd;
         }
+
         .grid-wrap .student-row:hover td {
             background: #f8fafc;
         }
+
         .grid-wrap .student-row:hover td:first-child {
             background: #f1f5f9;
         }
+
         .grid-wrap .topic-header {
             font-size: 11px;
             letter-spacing: 0.2px;
@@ -412,6 +470,7 @@
             position: relative;
             z-index: 20;
         }
+
         .grid-wrap .topic-header .abbr {
             display: block;
             font-size: 10px;
@@ -419,6 +478,7 @@
             color: #64748b;
             margin-top: 1px;
         }
+
         .grid-wrap .topic-header .full {
             display: none;
             position: absolute;
@@ -435,9 +495,11 @@
             z-index: 15;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
         }
+
         .grid-wrap .topic-header:hover .full {
             display: block;
         }
+
         .grid-wrap .topic-header .bulk-actions {
             display: none;
             position: absolute;
@@ -454,11 +516,13 @@
             white-space: nowrap;
             pointer-events: auto;
         }
+
         .grid-wrap .topic-header:hover .bulk-actions,
         .grid-wrap .topic-header.bulk-active .bulk-actions,
         .grid-wrap .topic-header .bulk-actions:hover {
             display: flex;
         }
+
         .grid-wrap .topic-header .bulk-actions button {
             padding: 4px 8px;
             font-size: 11px;
@@ -467,6 +531,7 @@
             background: #fff;
             cursor: pointer;
         }
+
         .grid-wrap .topic-header .bulk-actions button:hover {
             background: #f8fafc;
         }
@@ -479,6 +544,7 @@
             background: #f1f5f9;
             padding: 2px;
         }
+
         .cell-btn {
             border: none;
             border-radius: 30px;
@@ -494,28 +560,34 @@
             justify-content: center;
             gap: 2px;
         }
+
         .cell-btn:hover {
             transform: scale(1.05);
         }
+
         .cell-btn.active-understood {
             background: #22c55e;
             color: #fff;
             box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
         }
+
         .cell-btn.active-needs-help {
             background: #ef4444;
             color: #fff;
             box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
         }
+
         .cell-btn:not(.active-understood):not(.active-needs-help):hover {
             background: #e2e8f0;
             color: #1e293b;
         }
+
         .cell-btn .label {
             font-size: 10px;
             font-weight: 400;
             opacity: 0.8;
         }
+
         .cell-btn.active-understood .label,
         .cell-btn.active-needs-help .label {
             opacity: 1;
@@ -527,15 +599,18 @@
             text-align: center;
             color: #64748b;
         }
+
         .empty-state .big {
             font-size: 48px;
             margin-bottom: 12px;
         }
+
         .empty-state h3 {
             font-size: 20px;
             color: #0f172a;
             margin-bottom: 6px;
         }
+
         .empty-state p {
             max-width: 400px;
             margin: 0 auto 18px;
@@ -554,9 +629,11 @@
             justify-content: center;
             padding: 20px;
         }
+
         .modal-overlay.active {
             display: flex;
         }
+
         .modal {
             background: #fff;
             border-radius: 24px;
@@ -568,29 +645,35 @@
             box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
             animation: modalIn 0.2s ease;
         }
+
         @keyframes modalIn {
             from {
                 opacity: 0;
                 transform: scale(0.96) translateY(10px);
             }
+
             to {
                 opacity: 1;
                 transform: scale(1) translateY(0);
             }
         }
+
         .modal h2 {
             font-size: 22px;
             margin-bottom: 8px;
             color: #0f172a;
         }
+
         .modal .sub {
             color: #64748b;
             font-size: 14px;
             margin-bottom: 20px;
         }
+
         .modal .form-group {
             margin-bottom: 16px;
         }
+
         .modal .form-group label {
             display: block;
             font-weight: 600;
@@ -598,6 +681,7 @@
             color: #1e293b;
             margin-bottom: 4px;
         }
+
         .modal .form-group input,
         .modal .form-group textarea,
         .modal .form-group select {
@@ -610,23 +694,27 @@
             transition: border 0.15s;
             background: #fafcfd;
         }
+
         .modal .form-group input:focus,
         .modal .form-group textarea:focus,
         .modal .form-group select:focus {
             border-color: #2563eb;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
+
         .modal .form-group textarea {
             resize: vertical;
             min-height: 80px;
             font-family: 'Segoe UI', monospace;
             font-size: 13px;
         }
+
         .modal .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
         }
+
         .modal .modal-actions {
             display: flex;
             gap: 10px;
@@ -635,9 +723,11 @@
             padding-top: 18px;
             border-top: 1px solid #e9edf2;
         }
+
         .modal .modal-actions .btn {
             padding: 10px 28px;
         }
+
         .modal .hint {
             font-size: 12px;
             color: #94a3b8;
@@ -656,6 +746,7 @@
             max-width: 380px;
             width: 100%;
         }
+
         .toast {
             padding: 14px 20px;
             border-radius: 16px;
@@ -669,20 +760,25 @@
             align-items: center;
             gap: 10px;
         }
+
         .toast.success {
             background: #16a34a;
         }
+
         .toast.error {
             background: #dc2626;
         }
+
         .toast.warning {
             background: #d97706;
         }
+
         @keyframes toastIn {
             from {
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -694,9 +790,11 @@
             display: none;
             margin-top: 10px;
         }
+
         .settings-panel.active {
             display: block;
         }
+
         .settings-panel .card {
             background: #f8fafc;
             border-radius: 16px;
@@ -704,37 +802,44 @@
             border: 1px solid #e9edf2;
             margin-bottom: 18px;
         }
+
         .settings-panel .card h3 {
             font-size: 16px;
             margin-bottom: 6px;
             color: #0f172a;
         }
+
         .settings-panel .card .desc {
             color: #64748b;
             font-size: 14px;
             margin-bottom: 14px;
         }
+
         .settings-panel .config-row {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
             align-items: flex-end;
         }
+
         .settings-panel .config-row .form-group {
             flex: 1;
             min-width: 180px;
             margin-bottom: 0;
         }
+
         .settings-panel .config-row .form-group label {
             font-size: 12px;
             font-weight: 600;
             color: #475569;
         }
+
         .settings-panel .config-row .form-group input {
             padding: 8px 12px;
             font-size: 13px;
             border-radius: 10px;
         }
+
         .settings-panel .status-badge {
             display: inline-flex;
             align-items: center;
@@ -744,10 +849,12 @@
             font-size: 12px;
             font-weight: 600;
         }
+
         .settings-panel .status-badge.connected {
             background: #dcfce7;
             color: #166534;
         }
+
         .settings-panel .status-badge.disconnected {
             background: #fee2e2;
             color: #991b1b;
@@ -758,14 +865,17 @@
             height: 8px;
             width: 8px;
         }
+
         .grid-wrap::-webkit-scrollbar-track {
             background: #f1f5f9;
             border-radius: 8px;
         }
+
         .grid-wrap::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 8px;
         }
+
         .grid-wrap::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
@@ -775,16 +885,20 @@
             .app {
                 padding: 16px;
             }
+
             .app-header h1 {
                 font-size: 20px;
             }
+
             .toolbar {
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .toolbar .group {
                 flex-wrap: wrap;
             }
+
             .toolbar .group+.group {
                 margin-left: 0;
                 padding-left: 0;
@@ -792,19 +906,24 @@
                 padding-top: 8px;
                 border-top: 2px solid #e2e8f0;
             }
+
             .modal {
                 padding: 24px 20px;
             }
+
             .modal .form-row {
                 grid-template-columns: 1fr;
             }
+
             .settings-panel .config-row {
                 flex-direction: column;
             }
+
             .stats {
                 gap: 10px 20px;
                 font-size: 13px;
             }
+
             .grid-wrap th:first-child,
             .grid-wrap td:first-child {
                 min-width: 100px;
@@ -812,36 +931,44 @@
                 padding: 4px 8px;
                 font-size: 11px;
             }
+
             .cell-btn {
                 font-size: 11px;
                 padding: 2px 6px;
                 min-width: 26px;
             }
+
             .cell-btn .label {
                 display: none;
             }
         }
+
         @media (max-width: 500px) {
             .app-header {
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .header-actions {
                 justify-content: stretch;
             }
+
             .header-actions .btn {
                 flex: 1;
                 justify-content: center;
                 font-size: 12px;
                 padding: 6px 12px;
             }
+
             .grid-wrap {
                 font-size: 11px;
             }
+
             .grid-wrap th,
             .grid-wrap td {
                 padding: 3px 4px;
             }
+
             .cell-btn {
                 font-size: 10px;
                 padding: 2px 4px;
@@ -849,38 +976,208 @@
             }
         }
 
+        /* ── Topics Panel ── */
+        .topics-panel {
+            margin-bottom: 18px;
+            padding: 16px 18px;
+            border: 1px solid #e9edf2;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f8fafc 0%, #fefefe 100%);
+        }
+
+        .topics-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .topics-panel-header h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .topics-panel-header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .topics-status {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .topics-grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .chapter-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            background: #fff;
+        }
+
+        .chapter-card .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .chapter-card.active {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.16);
+            background: #f8fbff;
+        }
+
+        .chapter-card .chapter-header strong {
+            font-size: 13px;
+            color: #0f172a;
+        }
+
+        .chapter-card .chapter-count {
+            font-size: 11px;
+            color: #64748b;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .chapter-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .chapter-card li {
+            font-size: 12px;
+            color: #334155;
+            padding-left: 12px;
+            position: relative;
+        }
+
+        .chapter-card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+        }
+
+        .topics-empty {
+            padding: 14px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            text-align: center;
+            color: #64748b;
+            background: #fff;
+        }
+
         /* ── Misc ── */
         .hidden {
             display: none !important;
         }
+
         .flex-center {
             display: flex;
             align-items: center;
             gap: 6px;
         }
+
         .gap-2 {
             gap: 8px;
         }
+
         .mt-8 {
             margin-top: 8px;
         }
+
         .text-muted {
             color: #94a3b8;
             font-size: 13px;
         }
+
         .text-sm {
             font-size: 12px;
         }
+
         .fw-600 {
             font-weight: 600;
         }
+
         .truncate {
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
+
+        /* ── Hierarchical Filter Styles ── */
+        .hierarchy-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .hierarchy-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            color: #475569;
+            transition: all 0.15s ease;
+        }
+        .hierarchy-item:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .hierarchy-item.active {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 600;
+        }
+        .hierarchy-chapter {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 6px;
+        }
+        .hierarchy-chapter-btn {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            padding: 2px 6px;
+            font-size: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .hierarchy-chapter-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+        .hierarchy-topic {
+            padding-left: 28px;
+            font-size: 12.5px;
+        }
+        .hierarchy-show-all {
+            font-weight: 600;
+            border-bottom: 1.5px solid #e9edf2;
+            padding-bottom: 8px;
+            margin-bottom: 6px;
+        }
     </style>
 </head>
+
 <body>
 
     <div class="app" id="app">
@@ -894,7 +1191,8 @@
                 <span class="badge" id="studentCountBadge">0 students</span>
                 <button class="btn btn-outline btn-sm" onclick="showSettings()">⚙️ Settings</button>
                 <button class="btn btn-outline btn-sm" onclick="exportCSV()">📥 Export CSV</button>
-                <button class="btn btn-outline btn-sm" onclick="document.getElementById('importInput').click()">📤 Import CSV</button>
+                <button class="btn btn-outline btn-sm" onclick="document.getElementById('importInput').click()">📤
+                    Import CSV</button>
                 <input type="file" id="importInput" accept=".csv" style="display:none" onchange="importCSV(event)" />
                 <button class="btn btn-success btn-sm" onclick="pushToSupabase()">☁️ Push to Supabase</button>
             </div>
@@ -945,11 +1243,26 @@
                 </div>
             </div>
             <div class="group" style="margin-left:auto;">
+                <button class="btn btn-primary btn-sm" id="fetchTopicsBtn" onclick="fetchTopics()">🔄 Fetch
+                    Topics</button>
                 <button class="btn btn-outline btn-sm" onclick="showTopicStats()">📊 Topic Stats</button>
                 <button class="btn btn-outline btn-sm" onclick="showClassStats()">🏫 Class Stats</button>
-                <button class="btn btn-outline btn-sm" id="undoBtn" onclick="undoDelete()" style="display:none;color:#16a34a;border-color:#86efac;">↩️ Undo Delete</button>
-                <button class="btn btn-outline btn-sm" onclick="clearAllProgress()" style="color:#dc2626;border-color:#fca5a5;">🗑️ Clear Progress</button>
+                <button class="btn btn-outline btn-sm"
+                    onclick="saveData(); showToast('Saved successfully', 'success');">💾 Save</button>
             </div>
+        </div>
+
+        <div class="topics-panel" id="topicsPanel">
+            <div class="topics-panel-header">
+                <div>
+                    <h3>📚 Topics from API</h3>
+                    <p id="topicsSourceLabel">Grade 10 · Math</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="fetchTopics()">🔄 Fetch Topics</button>
+            </div>
+            <div class="topics-status" id="topicsStatus">No topics loaded yet. Fetch the latest syllabus data to begin.
+            </div>
+            <div class="topics-grid" id="topicsContent"></div>
         </div>
 
         <!-- ─── STATS ─── -->
@@ -966,11 +1279,19 @@
             <div id="gridContainer"></div>
         </div>
 
+        <div class="toolbar" id="bottomActions" style="margin-top:14px;justify-content:flex-end;">
+            <button class="btn btn-outline btn-sm" onclick="clearAllProgress()"
+                style="color:#dc2626;border-color:#fca5a5;">🗑️ Reset All</button>
+            <button class="btn btn-outline btn-sm" id="bottomUndoBtn" onclick="undoDelete()"
+                style="display:none;color:#16a34a;border-color:#86efac;">↩️ Undo</button>
+        </div>
+
         <!-- ─── SETTINGS PANEL ─── -->
         <div class="settings-panel" id="settingsPanel">
             <div class="card">
                 <h3>☁️ Supabase Configuration</h3>
-                <p class="desc">Connect to your Supabase project to sync data. URL and anon key are saved in your browser.</p>
+                <p class="desc">Connect to your Supabase project to sync data. URL and anon key are saved in your
+                    browser.</p>
                 <div class="config-row">
                     <div class="form-group">
                         <label>Supabase URL</label>
@@ -995,9 +1316,12 @@
                 <p class="desc">Export all data as JSON backup, or import a previously exported backup.</p>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;">
                     <button class="btn btn-outline" onclick="exportJSON()">💾 Export JSON Backup</button>
-                    <button class="btn btn-outline" onclick="document.getElementById('importJSONInput').click()">📂 Import JSON Backup</button>
-                    <input type="file" id="importJSONInput" accept=".json" style="display:none" onchange="importJSON(event)" />
-                    <button class="btn btn-outline" onclick="resetAllData()" style="color:#dc2626;border-color:#fca5a5;">⚠️ Reset All Data</button>
+                    <button class="btn btn-outline" onclick="document.getElementById('importJSONInput').click()">📂
+                        Import JSON Backup</button>
+                    <input type="file" id="importJSONInput" accept=".json" style="display:none"
+                        onchange="importJSON(event)" />
+                    <button class="btn btn-outline" onclick="resetAllData()"
+                        style="color:#dc2626;border-color:#fca5a5;">⚠️ Reset All Data</button>
                 </div>
             </div>
             <div style="text-align:right;margin-top:6px;">
@@ -1023,85 +1347,477 @@
 
         const STORAGE_KEY = 'studentProgressData';
         const CONFIG_KEY = 'supabaseConfig';
-
-        // Hardcoded CBSE topics (42 topics across subjects)
-        const DEFAULT_TOPICS = [
-            // Mathematics
-            { id: 'm1', name: 'Number Systems', subject: 'Math' },
-            { id: 'm2', name: 'Algebra', subject: 'Math' },
-            { id: 'm3', name: 'Polynomials', subject: 'Math' },
-            { id: 'm4', name: 'Linear Equations', subject: 'Math' },
-            { id: 'm5', name: 'Quadratic Equations', subject: 'Math' },
-            { id: 'm6', name: 'Coordinate Geometry', subject: 'Math' },
-            { id: 'm7', name: 'Geometry', subject: 'Math' },
-            { id: 'm8', name: 'Trigonometry', subject: 'Math' },
-            { id: 'm9', name: 'Mensuration', subject: 'Math' },
-            { id: 'm10', name: 'Statistics', subject: 'Math' },
-            { id: 'm11', name: 'Probability', subject: 'Math' },
-            { id: 'm12', name: 'Calculus', subject: 'Math' },
-            { id: 'm13', name: 'Vectors & Matrices', subject: 'Math' },
-            // Science
-            { id: 's1', name: 'Matter & Properties', subject: 'Science' },
-            { id: 's2', name: 'Atoms & Molecules', subject: 'Science' },
-            { id: 's3', name: 'Chemical Reactions', subject: 'Science' },
-            { id: 's4', name: 'Acids, Bases & Salts', subject: 'Science' },
-            { id: 's5', name: 'Metals & Non-metals', subject: 'Science' },
-            { id: 's6', name: 'Carbon & Compounds', subject: 'Science' },
-            { id: 's7', name: 'Periodic Table', subject: 'Science' },
-            { id: 's8', name: 'Motion & Forces', subject: 'Science' },
-            { id: 's9', name: 'Work, Energy & Power', subject: 'Science' },
-            { id: 's10', name: 'Sound & Light', subject: 'Science' },
-            { id: 's11', name: 'Electricity & Magnetism', subject: 'Science' },
-            { id: 's12', name: 'Cell Biology', subject: 'Science' },
-            { id: 's13', name: 'Tissues & Organs', subject: 'Science' },
-            { id: 's14', name: 'Human Body Systems', subject: 'Science' },
-            { id: 's15', name: 'Plant Biology', subject: 'Science' },
-            { id: 's16', name: 'Ecosystems & Environment', subject: 'Science' },
-            // English
-            { id: 'e1', name: 'Grammar & Syntax', subject: 'English' },
-            { id: 'e2', name: 'Vocabulary', subject: 'English' },
-            { id: 'e3', name: 'Reading Comprehension', subject: 'English' },
-            { id: 'e4', name: 'Writing Skills', subject: 'English' },
-            { id: 'e5', name: 'Literature Analysis', subject: 'English' },
-            { id: 'e6', name: 'Poetry Appreciation', subject: 'English' },
-            { id: 'e7', name: 'Drama & Plays', subject: 'English' },
-            // Social Studies
-            { id: 'h1', name: 'History', subject: 'Social Studies' },
-            { id: 'h2', name: 'Geography', subject: 'Social Studies' },
-            { id: 'h3', name: 'Civics & Political Science', subject: 'Social Studies' },
-            { id: 'h4', name: 'Economics', subject: 'Social Studies' },
-        ];
+        const GRADE = '10';
+        const SUBJECT = 'math';
+        const SUBJECT_LABEL = SUBJECT.charAt(0).toUpperCase() + SUBJECT.slice(1);
+        const TOPICS_STORAGE_KEY = `topics_${GRADE}_${SUBJECT}`;
+        const TOPICS_API_URL = `https://staticapis.pragament.com/lms/cbse/${GRADE}/${SUBJECT}/topics.json`;
 
         let state = {
             students: [], // [{id, admissionNumber, class, section, name, progress: {topicId: 'understood'|'needs-help'}}]
             topics: [],
+            topicGroups: [],
         };
 
         let lastDeletedStudent = null;
         let selectedTopicIds = new Set();
+        let chapterExpansionState = {};
+        let lastChapterAction = null;
+        let lastGlobalAction = null;
+        let selectedChapterKey = null;
+        let activeFilterType = 'all'; // 'all', 'chapter', 'topic'
+        let activeFilterValue = null; // chapterKey or topicId
+        let filterChapterExpansionState = {};
+
+        // ─── Topic loading / storage ───
+
+        function getTopicPayload(payload) {
+            if (Array.isArray(payload)) return payload;
+            if (Array.isArray(payload?.topics)) return payload.topics;
+            if (Array.isArray(payload?.data)) return payload.data;
+            return [];
+        }
+
+        function buildTopicGroups(rawTopics) {
+            const items = getTopicPayload(rawTopics);
+            const grouped = [];
+            const chapterMap = new Map();
+
+            for (const item of items) {
+                const chapterNumber = item?.chapterNumber ?? 0;
+                const chapterName = item?.chapterName || 'Untitled Chapter';
+                const subtopic = item?.subtopic || item?.name || 'Untitled Subtopic';
+                const chapterKey = `${chapterNumber}-${chapterName}`;
+
+                if (!chapterMap.has(chapterKey)) {
+                    const group = {
+                        chapterNumber,
+                        chapterName,
+                        subtopics: [],
+                    };
+                    chapterMap.set(chapterKey, group);
+                    grouped.push(group);
+                }
+
+                const group = chapterMap.get(chapterKey);
+                const topicId = `${chapterNumber}-${chapterName}-${subtopic}`.toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-|-$/g, '');
+                group.subtopics.push({
+                    id: topicId,
+                    name: subtopic,
+                    subject: SUBJECT_LABEL,
+                    chapterNumber,
+                    chapterName,
+                });
+            }
+
+            return grouped;
+        }
+
+        function normalizeTopics(rawTopics) {
+            const grouped = buildTopicGroups(rawTopics);
+            const topics = grouped.flatMap(group => group.subtopics);
+            return { grouped, topics };
+        }
+
+        function isApiTopicPayload(payload) {
+            if (!Array.isArray(payload)) return false;
+            return payload.some(item => item && (item.chapterNumber !== undefined || item.chapterName || item.subtopic));
+        }
+
+        function saveToLocalStorage(payload) {
+            localStorage.setItem(TOPICS_STORAGE_KEY, JSON.stringify(payload));
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(TOPICS_STORAGE_KEY);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function fetchTopics() {
+            const button = document.getElementById('fetchTopicsBtn');
+            if (button) {
+                button.disabled = true;
+                button.textContent = '⏳ Fetching...';
+            }
+
+            try {
+                const response = await fetch(TOPICS_API_URL);
+                if (!response.ok) throw new Error(`Request failed with ${response.status}`);
+                const payload = await response.json();
+                saveToLocalStorage(payload);
+                applyTopics(payload);
+                showToast('Topics fetched successfully', 'success');
+            } catch (error) {
+                console.error('Error fetching topics', error);
+                showToast('Unable to fetch topics right now', 'error');
+            } finally {
+                if (button) {
+                    button.disabled = false;
+                    button.textContent = '🔄 Fetch Topics';
+                }
+            }
+        }
+
+        function applyTopics(payload) {
+            const { grouped, topics } = normalizeTopics(payload);
+            state.topics = topics;
+            state.topicGroups = grouped;
+            ensureAllProgress();
+
+            const validSelection = new Set([...selectedTopicIds].filter(id => state.topics.some(t => t.id === id)));
+            selectedTopicIds = validSelection.size > 0 ? validSelection : new Set(state.topics.map(t => t.id));
+
+            renderTopics();
+            renderGrid();
+            populateFilters();
+            updateStats();
+        }
+
+        function getChapterKey(group) {
+            return `${group.chapterNumber || 0}-${group.chapterName || 'Untitled'}`;
+        }
+
+        function getVisibleTopics() {
+            if (activeFilterType === 'chapter') {
+                const group = state.topicGroups.find(g => getChapterKey(g) === activeFilterValue);
+                return group ? group.subtopics : [];
+            } else if (activeFilterType === 'topic') {
+                const topic = state.topics.find(t => t.id === activeFilterValue);
+                return topic ? [topic] : [];
+            }
+            return state.topics;
+        }
+
+        function getVisibleTopicIds() {
+            return getVisibleTopics().map(topic => topic.id);
+        }
+
+        function setHierarchicalFilter(type, value) {
+            activeFilterType = type;
+            activeFilterValue = value;
+            
+            if (type === 'chapter') {
+                selectedChapterKey = value;
+                filterChapterExpansionState[value] = true;
+                chapterExpansionState[value] = true;
+            } else if (type === 'topic') {
+                // Keep selectedChapterKey unchanged or clear it. 
+                // We clear it so chapter card selection style doesn't conflict
+                selectedChapterKey = null;
+            } else {
+                selectedChapterKey = null;
+            }
+            
+            updateFilterButtonUI();
+            renderTopics();
+            renderGrid();
+            populateHierarchicalFilter();
+        }
+
+        function toggleFilterChapterExpansion(chapterKey, event) {
+            if (event) event.stopPropagation();
+            filterChapterExpansionState[chapterKey] = !filterChapterExpansionState[chapterKey];
+            populateHierarchicalFilter();
+        }
+
+        function updateFilterButtonUI() {
+            const btn = document.getElementById('topicFilterBtn');
+            const countEl = document.getElementById('topicFilterCount');
+            if (!btn || !countEl) return;
+
+            if (activeFilterType === 'all') {
+                btn.innerHTML = `📚 Topics <span class="count" id="topicFilterCount" style="display:none;">0</span>`;
+            } else if (activeFilterType === 'chapter') {
+                const group = getChapterByKey(activeFilterValue);
+                const chName = group ? `Ch ${group.chapterNumber}` : 'Chapter';
+                btn.innerHTML = `📖 ${chName} <span class="count" id="topicFilterCount" style="background:#16a34a;display:inline;">Filter</span>`;
+            } else if (activeFilterType === 'topic') {
+                const topic = state.topics.find(t => t.id === activeFilterValue);
+                const tName = topic ? (topic.name.length > 10 ? topic.name.slice(0, 10) + '...' : topic.name) : 'Topic';
+                btn.innerHTML = `📝 ${tName} <span class="count" id="topicFilterCount" style="background:#16a34a;display:inline;">Filter</span>`;
+            }
+        }
+
+        function populateHierarchicalFilter() {
+            const container = document.getElementById('topicCheckboxes');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            // 1. Show All Option
+            const showAllEl = document.createElement('div');
+            showAllEl.className = `hierarchy-item hierarchy-show-all ${activeFilterType === 'all' ? 'active' : ''}`;
+            showAllEl.innerHTML = `🌍 Show All Topics`;
+            showAllEl.onclick = () => {
+                setHierarchicalFilter('all', null);
+            };
+            container.appendChild(showAllEl);
+            
+            // 2. Chapters & Topics
+            const groups = state.topicGroups;
+            if (groups.length === 0) {
+                const emptyEl = document.createElement('div');
+                emptyEl.style.padding = '8px';
+                emptyEl.style.fontSize = '12px';
+                emptyEl.style.color = '#64748b';
+                emptyEl.textContent = 'No chapters/topics loaded';
+                container.appendChild(emptyEl);
+                return;
+            }
+            
+            for (const group of groups) {
+                const chapterKey = getChapterKey(group);
+                const isExpanded = filterChapterExpansionState[chapterKey] === true;
+                const isChapterActive = activeFilterType === 'chapter' && activeFilterValue === chapterKey;
+                
+                // Chapter Row
+                const chapterRow = document.createElement('div');
+                chapterRow.className = `hierarchy-item ${isChapterActive ? 'active' : ''}`;
+                chapterRow.style.padding = '4px 6px';
+                
+                const chapterContent = document.createElement('div');
+                chapterContent.className = 'hierarchy-chapter';
+                
+                // Toggle Button
+                const toggleBtn = document.createElement('button');
+                toggleBtn.className = 'hierarchy-chapter-btn';
+                toggleBtn.innerHTML = isExpanded ? '▾' : '▸';
+                toggleBtn.onclick = (e) => {
+                    toggleFilterChapterExpansion(chapterKey, e);
+                };
+                
+                // Title element
+                const titleSpan = document.createElement('span');
+                titleSpan.style.flex = '1';
+                titleSpan.style.fontWeight = '500';
+                titleSpan.textContent = `Ch ${group.chapterNumber}: ${group.chapterName}`;
+                titleSpan.onclick = (e) => {
+                    e.stopPropagation();
+                    setHierarchicalFilter('chapter', chapterKey);
+                };
+                
+                chapterContent.appendChild(toggleBtn);
+                chapterContent.appendChild(titleSpan);
+                chapterRow.appendChild(chapterContent);
+                container.appendChild(chapterRow);
+                
+                // Topic Rows (if expanded)
+                if (isExpanded) {
+                    for (const topic of group.subtopics || []) {
+                        const isTopicActive = activeFilterType === 'topic' && activeFilterValue === topic.id;
+                        const topicEl = document.createElement('div');
+                        topicEl.className = `hierarchy-item hierarchy-topic ${isTopicActive ? 'active' : ''}`;
+                        topicEl.textContent = topic.name;
+                        topicEl.onclick = () => {
+                            setHierarchicalFilter('topic', topic.id);
+                        };
+                        container.appendChild(topicEl);
+                    }
+                }
+            }
+        }
+
+        function selectChapter(chapterKey) {
+            selectedChapterKey = selectedChapterKey === chapterKey ? null : chapterKey;
+            if (selectedChapterKey) {
+                chapterExpansionState[chapterKey] = true;
+                activeFilterType = 'chapter';
+                activeFilterValue = selectedChapterKey;
+                filterChapterExpansionState[selectedChapterKey] = true;
+            } else {
+                activeFilterType = 'all';
+                activeFilterValue = null;
+            }
+            updateFilterButtonUI();
+            renderTopics();
+            renderGrid();
+            populateHierarchicalFilter();
+        }
+
+        function getChapterByKey(chapterKey) {
+            return state.topicGroups.find(group => getChapterKey(group) === chapterKey) || null;
+        }
+
+        function getChapterProgress(group) {
+            const topicIds = (group.subtopics || []).map(t => t.id);
+            let understood = 0;
+            let needsHelp = 0;
+            let notSet = 0;
+            for (const student of state.students) {
+                for (const topicId of topicIds) {
+                    const val = student.progress?.[topicId];
+                    if (val === 'understood') understood++;
+                    else if (val === 'needs-help') needsHelp++;
+                    else notSet++;
+                }
+            }
+            const totalEntries = state.students.length * topicIds.length;
+            return { understood, needsHelp, notSet, totalEntries };
+        }
+
+        function toggleChapter(chapterKey) {
+            chapterExpansionState[chapterKey] = !chapterExpansionState[chapterKey];
+            renderTopics();
+        }
+
+        function toggleChapterSelection(chapterKey) {
+            selectChapter(chapterKey);
+            if (selectedChapterKey) {
+                chapterExpansionState[chapterKey] = true;
+            }
+            renderTopics();
+            renderGrid();
+        }
+
+        function createProgressSnapshot() {
+            return state.students.map(student => ({
+                ...student,
+                progress: student.progress ? { ...student.progress } : {},
+            }));
+        }
+
+        function applyChapterStatus(chapterKey, status) {
+            const group = getChapterByKey(chapterKey);
+            if (!group) return;
+            const snapshot = createProgressSnapshot();
+            const topicIds = (group.subtopics || []).map(t => t.id);
+            for (const student of state.students) {
+                if (!student.progress) student.progress = {};
+                for (const topicId of topicIds) {
+                    if (status === 'clear') {
+                        student.progress[topicId] = null;
+                    } else {
+                        student.progress[topicId] = status;
+                    }
+                }
+            }
+            lastChapterAction = { snapshot, chapterKey };
+            saveData();
+            showToast(`Chapter updated: ${group.chapterName}`, 'success');
+        }
+
+        function resetChapter(chapterKey) {
+            applyChapterStatus(chapterKey, 'clear');
+        }
+
+        function undoChapterAction() {
+            if (!lastChapterAction) {
+                showToast('No chapter action to undo', 'warning');
+                return;
+            }
+            state.students = lastChapterAction.snapshot.map(student => ({
+                ...student,
+                progress: student.progress ? { ...student.progress } : {},
+            }));
+            lastChapterAction = null;
+            saveData();
+            showToast('Chapter action undone', 'success');
+        }
+
+        function renderTopics() {
+            const container = document.getElementById('topicsContent');
+            const statusEl = document.getElementById('topicsStatus');
+            const sourceEl = document.getElementById('topicsSourceLabel');
+            if (!container || !statusEl || !sourceEl) return;
+
+            const groups = state.topicGroups.length > 0
+                ? state.topicGroups
+                : (state.topics.length > 0 ? [{ chapterNumber: 0, chapterName: 'Topics', subtopics: state.topics }] : []);
+
+            sourceEl.textContent = `Grade ${GRADE} · ${SUBJECT_LABEL}`;
+
+            if (!groups.length) {
+                container.innerHTML = `
+                    <div class="topics-empty">
+                        <strong>No topics loaded yet</strong>
+                        <div>Fetch the latest syllabus data to populate the chapter and subtopic list.</div>
+                    </div>
+                `;
+                statusEl.textContent = 'No topics loaded yet. Fetch the latest syllabus data to begin.';
+                return;
+            }
+
+            container.innerHTML = groups.map(group => {
+                const chapterKey = getChapterKey(group);
+                const isExpanded = chapterExpansionState[chapterKey] !== false;
+                const progress = getChapterProgress(group);
+                const percent = progress.totalEntries > 0
+                    ? Math.round(((progress.understood + progress.needsHelp) / progress.totalEntries) * 100)
+                    : 0;
+                return `
+                    <div class="chapter-card ${selectedChapterKey === chapterKey ? 'active' : ''}">
+                        <div class="chapter-header" style="cursor:pointer;" onclick="toggleChapterSelection('${chapterKey}')">
+                            <div>
+                                <strong>Chapter ${group.chapterNumber}: ${group.chapterName}</strong>
+                                <div style="font-size:11px;color:#64748b;margin-top:4px;">${group.subtopics.length} subtopics • ${state.students.length} students</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <span class="chapter-count">${group.subtopics.length} topics</span>
+                                <button class="btn btn-outline btn-sm" style="padding:3px 8px;" onclick="event.stopPropagation(); toggleChapter('${chapterKey}')">${isExpanded ? '▾' : '▸'}</button>
+                            </div>
+                        </div>
+                        <div style="margin-top:8px;padding:6px 0 0;">
+                            <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                                <div style="height:100%;background:#2563eb;width:${percent}%;"></div>
+                            </div>
+                            <div style="font-size:11px;color:#64748b;margin-top:4px;">${progress.understood} understood • ${progress.needsHelp} needs help • ${progress.notSet} not set</div>
+                        </div>
+                        ${isExpanded ? `
+                            <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+                                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); applyChapterStatus('${chapterKey}', 'understood')">High All</button>
+                                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); applyChapterStatus('${chapterKey}', 'needs-help')">Mid All</button>
+                                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); applyChapterStatus('${chapterKey}', 'clear')">Low All</button>
+                                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); applyChapterStatus('${chapterKey}', 'clear')">Clear All</button>
+                                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); resetChapter('${chapterKey}')">Reset Chapter</button>
+                                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); undoChapterAction()">Undo Chapter</button>
+                            </div>
+                            <ul style="margin-top:10px;">
+                                ${group.subtopics.map(subtopic => `<li>${subtopic.name}</li>`).join('')}
+                            </ul>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            statusEl.textContent = `Showing ${groups.length} chapter${groups.length === 1 ? '' : 's'} from browser storage.`;
+        }
 
         // ─── Load / Save ───
 
         function loadData() {
             const raw = localStorage.getItem(STORAGE_KEY);
+            let parsed = null;
             if (raw) {
                 try {
-                    const parsed = JSON.parse(raw);
-                    state.students = parsed.students || [];
-                    state.topics = parsed.topics || DEFAULT_TOPICS;
-                    // ensure all topics exist
-                    mergeTopics();
-                    // ensure all students have progress for all topics
-                    ensureAllProgress();
-                    return;
+                    parsed = JSON.parse(raw);
                 } catch (_) { /* fall through */ }
             }
-            state.topics = [...DEFAULT_TOPICS];
-            state.students = [];
-            saveData();
+
+            state.students = parsed?.students || [];
+            state.topics = [];
+            state.topicGroups = [];
+
+            const cachedTopics = loadFromLocalStorage();
+            if (cachedTopics) {
+                applyTopics(cachedTopics);
+            } else {
+                ensureAllProgress();
+                renderTopics();
+                renderGrid();
+                populateFilters();
+                updateStats();
+            }
         }
 
         function saveData() {
+            ensureAllProgress();
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
                 students: state.students,
                 topics: state.topics,
@@ -1109,19 +1825,13 @@
             updateUI();
         }
 
-        function mergeTopics() {
-            const existingIds = new Set(state.topics.map(t => t.id));
-            for (const t of DEFAULT_TOPICS) {
-                if (!existingIds.has(t.id)) {
-                    state.topics.push({ ...t });
-                }
-            }
-        }
-
         function ensureAllProgress() {
             const topicIds = state.topics.map(t => t.id);
             for (const student of state.students) {
-                if (!student.progress) student.progress = {};
+                if (!student || typeof student !== 'object') continue;
+                if (!student.progress || typeof student.progress !== 'object') {
+                    student.progress = {};
+                }
                 for (const tid of topicIds) {
                     if (!(tid in student.progress)) {
                         student.progress[tid] = null;
@@ -1148,8 +1858,12 @@
             let understood = 0,
                 needsHelp = 0,
                 notSet = 0;
+            const topicIds = state.topics.map(t => t.id);
+            if (!topicIds.length) {
+                return { understood, needsHelp, notSet };
+            }
             for (const s of state.students) {
-                for (const tid of state.topics.map(t => t.id)) {
+                for (const tid of topicIds) {
                     const val = s.progress?.[tid];
                     if (val === 'understood') understood++;
                     else if (val === 'needs-help') needsHelp++;
@@ -1165,6 +1879,7 @@
             const search = document.getElementById('searchInput').value.toLowerCase().trim();
             const progressFilter = document.getElementById('filterProgress').value;
             const sortBy = document.getElementById('sortBy').value;
+            const visibleTopicIds = getVisibleTopicIds();
 
             let filtered = state.students.filter(s => {
                 if (cls && s.class !== cls) return false;
@@ -1176,7 +1891,7 @@
                 }
                 // Progress filter - check if student has any topic matching the filter
                 if (progressFilter) {
-                    const topicIdsToCheck = selectedTopicIds.size > 0 ? selectedTopicIds : state.topics.map(t => t.id);
+                    const topicIdsToCheck = selectedTopicIds.size > 0 ? selectedTopicIds : (visibleTopicIds.length > 0 ? visibleTopicIds : state.topics.map(t => t.id));
                     let hasMatchingProgress = false;
                     for (const tid of topicIdsToCheck) {
                         const val = s.progress?.[tid];
@@ -1234,7 +1949,7 @@
             }
             classSel.value = currentClass;
             sectionSel.value = currentSection;
-            populateTopicCheckboxes();
+            populateHierarchicalFilter();
         }
 
         function populateTopicCheckboxes() {
@@ -1257,7 +1972,7 @@
                     item.innerHTML = `
                         <input type="checkbox" value="${t.id}" ${isChecked} onchange="toggleTopicFilterSelection('${t.id}')">
                         <span>${t.name}</span>
-                        <span class="subject-tag">${t.subject.slice(0,3)}</span>
+                        <span class="subject-tag">${t.subject.slice(0, 3)}</span>
                     `;
                     container.appendChild(item);
                 }
@@ -1284,14 +1999,12 @@
 
         function selectAllTopics() {
             selectedTopicIds = new Set(state.topics.map(t => t.id));
-            populateTopicCheckboxes();
-            renderGrid();
+            setHierarchicalFilter('all', null);
         }
 
         function clearTopicFilter() {
             selectedTopicIds.clear();
-            populateTopicCheckboxes();
-            renderGrid();
+            setHierarchicalFilter('all', null);
         }
 
         function updateTopicFilterCount() {
@@ -1306,7 +2019,7 @@
         }
 
         // Close dropdown when clicking outside
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             const dropdown = document.querySelector('.dropdown-filter');
             if (dropdown && !dropdown.contains(e.target)) {
                 document.getElementById('topicFilterMenu').classList.remove('active');
@@ -1335,10 +2048,71 @@
         //  RENDER GRID
         // ════════════════════════════════════════════════════════════════
 
+        let expandedTableChapterKeys = new Set();
+
+        function toggleTableChapterExpansion(chapterKey) {
+            if (expandedTableChapterKeys.has(chapterKey)) {
+                expandedTableChapterKeys.delete(chapterKey);
+            } else {
+                expandedTableChapterKeys.add(chapterKey);
+            }
+            renderGrid();
+        }
+
+        function isChapterExpandedInTable(chapterKey) {
+            return expandedTableChapterKeys.has(chapterKey);
+        }
+
+        function getTableColumnDefinitions() {
+            const groups = state.topicGroups.length > 0
+                ? state.topicGroups
+                : (state.topics.length > 0 ? [{ chapterNumber: 0, chapterName: 'Topics', subtopics: state.topics }] : []);
+
+            const columns = [];
+            for (const group of groups) {
+                const chapterKey = getChapterKey(group);
+                if (isChapterExpandedInTable(chapterKey)) {
+                    for (const topic of group.subtopics || []) {
+                        columns.push({
+                            type: 'topic',
+                            chapterKey,
+                            chapterNumber: group.chapterNumber,
+                            chapterName: group.chapterName,
+                            topic,
+                        });
+                    }
+                } else {
+                    columns.push({
+                        type: 'chapter',
+                        chapterKey,
+                        chapterNumber: group.chapterNumber,
+                        chapterName: group.chapterName,
+                        group,
+                    });
+                }
+            }
+
+            return { groups, columns };
+        }
+
+        function getChapterSummary(student, group) {
+            const topicIds = (group.subtopics || []).map(t => t.id);
+            let understood = 0;
+            let needsHelp = 0;
+            let notSet = 0;
+            for (const topicId of topicIds) {
+                const status = student.progress?.[topicId];
+                if (status === 'understood') understood++;
+                else if (status === 'needs-help') needsHelp++;
+                else notSet++;
+            }
+            return { understood, needsHelp, notSet, total: topicIds.length };
+        }
+
         function renderGrid() {
             const container = document.getElementById('gridContainer');
             const students = getFilteredStudents();
-            const topics = state.topics;
+            const { columns } = getTableColumnDefinitions();
 
             if (students.length === 0) {
                 container.innerHTML = `
@@ -1356,12 +2130,12 @@
                 return;
             }
 
-            if (topics.length === 0) {
+            if (columns.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state">
                         <div class="big">📚</div>
                         <h3>No topics loaded</h3>
-                        <p>Please check your data. Topics should be auto-populated.</p>
+                        <p>Fetch the latest topics from the API or use a saved backup to start tracking.</p>
                     </div>
                 `;
                 updateStats();
@@ -1370,18 +2144,30 @@
 
             // Build table
             let html = '<table><thead><tr><th>Student</th>';
-            for (const t of topics) {
-                const abbr = t.name.split(' ').slice(0, 2).join(' ').slice(0, 8);
-                html += `<th class="topic-header" title="${t.name} (${t.subject})">
-                            ${abbr}
-                            <span class="abbr">${t.subject.slice(0,3)}</span>
-                            <span class="full">${t.name}</span>
-                            <div class="bulk-actions">
-                                <button onclick="bulkMarkTopic('${t.id}', 'understood')">✓ All</button>
-                                <button onclick="bulkMarkTopic('${t.id}', 'needs-help')">✗ All</button>
-                                <button onclick="bulkClearTopic('${t.id}')">Clear</button>
-                            </div>
-                        </th>`;
+            for (const column of columns) {
+                if (column.type === 'chapter') {
+                    const chapterLabel = `Chapter ${column.chapterNumber}: ${column.chapterName}`;
+                    const isExpanded = isChapterExpandedInTable(column.chapterKey);
+                    html += `<th class="topic-header" title="${chapterLabel}">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                                    <span>${chapterLabel}</span>
+                                    <button class="btn btn-outline btn-sm" style="padding:2px 6px;" onclick="event.stopPropagation(); toggleTableChapterExpansion('${column.chapterKey}')">${isExpanded ? '▾' : '▸'}</button>
+                                </div>
+                            </th>`;
+                } else {
+                    const t = column.topic;
+                    const abbr = t.name.split(' ').slice(0, 2).join(' ').slice(0, 8);
+                    html += `<th class="topic-header" title="${t.name} (${t.subject})">
+                                ${abbr}
+                                <span class="abbr">${t.subject.slice(0, 3)}</span>
+                                <span class="full">${t.name}</span>
+                                <div class="bulk-actions">
+                                    <button onclick="bulkMarkTopic('${t.id}', 'understood')">✓ All</button>
+                                    <button onclick="bulkMarkTopic('${t.id}', 'needs-help')">✗ All</button>
+                                    <button onclick="bulkClearTopic('${t.id}')">Clear</button>
+                                </div>
+                            </th>`;
+                }
             }
             html += '</tr></thead><tbody>';
 
@@ -1395,24 +2181,35 @@
                                 </span>
                             </div>
                         </td>`;
-                for (const t of topics) {
-                    const status = student.progress?.[t.id] || null;
-                    const isUnderstood = status === 'understood';
-                    const isNeedsHelp = status === 'needs-help';
-                    html += `<td>
-                                <div class="cell-btn-group" data-student="${student.id}" data-topic="${t.id}">
-                                    <button class="cell-btn ${isUnderstood ? 'active-understood' : ''}"
-                                            onclick="setProgress('${student.id}','${t.id}','understood')"
-                                            title="Set as Understood ✓">
-                                        ✓ <span class="label">U</span>
-                                    </button>
-                                    <button class="cell-btn ${isNeedsHelp ? 'active-needs-help' : ''}"
-                                            onclick="setProgress('${student.id}','${t.id}','needs-help')"
-                                            title="Set as Needs Help ✗">
-                                        ✗ <span class="label">H</span>
-                                    </button>
-                                </div>
-                            </td>`;
+                for (const column of columns) {
+                    if (column.type === 'chapter') {
+                        const summary = getChapterSummary(student, column.group);
+                        html += `<td>
+                                    <div class="cell-btn-group" data-student="${student.id}" data-chapter="${column.chapterKey}" title="${column.chapterName}">
+                                        <span style="font-size:10px;color:#64748b;display:block;">${summary.understood}/${summary.total} ✓</span>
+                                        <span style="font-size:10px;color:#64748b;display:block;">${summary.needsHelp} ✗</span>
+                                    </div>
+                                </td>`;
+                    } else {
+                        const t = column.topic;
+                        const status = student.progress?.[t.id] || null;
+                        const isUnderstood = status === 'understood';
+                        const isNeedsHelp = status === 'needs-help';
+                        html += `<td>
+                                    <div class="cell-btn-group" data-student="${student.id}" data-topic="${t.id}">
+                                        <button class="cell-btn ${isUnderstood ? 'active-understood' : ''}"
+                                                onclick="setProgress('${student.id}','${t.id}','understood')"
+                                                title="Set as Understood ✓">
+                                            ✓ <span class="label">U</span>
+                                        </button>
+                                        <button class="cell-btn ${isNeedsHelp ? 'active-needs-help' : ''}"
+                                                onclick="setProgress('${student.id}','${t.id}','needs-help')"
+                                                title="Set as Needs Help ✗">
+                                            ✗ <span class="label">H</span>
+                                        </button>
+                                    </div>
+                                </td>`;
+                    }
                 }
                 html += '</tr>';
             }
@@ -1472,6 +2269,7 @@
         }
 
         function updateUI() {
+            renderTopics();
             renderGrid();
             populateFilters();
             updateStats();
@@ -1735,8 +2533,10 @@
 
         function showUndoButton() {
             const undoBtn = document.getElementById('undoBtn');
-            if (undoBtn && lastDeletedStudent) {
-                undoBtn.style.display = 'inline-flex';
+            const bottomUndoBtn = document.getElementById('bottomUndoBtn');
+            if (lastDeletedStudent) {
+                if (undoBtn) undoBtn.style.display = 'inline-flex';
+                if (bottomUndoBtn) bottomUndoBtn.style.display = 'inline-flex';
             }
         }
 
@@ -1745,7 +2545,8 @@
             state.students.push(lastDeletedStudent);
             lastDeletedStudent = null;
             saveData();
-            document.getElementById('undoBtn').style.display = 'none';
+            if (document.getElementById('undoBtn')) document.getElementById('undoBtn').style.display = 'none';
+            if (document.getElementById('bottomUndoBtn')) document.getElementById('bottomUndoBtn').style.display = 'none';
             showToast('Student restored successfully', 'success');
         }
 
@@ -1901,10 +2702,10 @@
 
         // Override renderGrid to include delete button
         const originalRenderGrid = renderGrid;
-        renderGrid = function() {
+        renderGrid = function () {
             const container = document.getElementById('gridContainer');
             const students = getFilteredStudents();
-            const topics = state.topics;
+            const topics = getVisibleTopics();
 
             if (students.length === 0) {
                 container.innerHTML = `
@@ -1927,7 +2728,7 @@
                     <div class="empty-state">
                         <div class="big">📚</div>
                         <h3>No topics loaded</h3>
-                        <p>Please check your data. Topics should be auto-populated.</p>
+                        <p>Fetch the latest topics from the API or use a saved backup to start tracking.</p>
                     </div>
                 `;
                 updateStats();
@@ -1939,7 +2740,7 @@
                 const abbr = t.name.split(' ').slice(0, 2).join(' ').slice(0, 8);
                 html += `<th class="topic-header" title="${t.name} (${t.subject})">
                             ${abbr}
-                            <span class="abbr">${t.subject.slice(0,3)}</span>
+                            <span class="abbr">${t.subject.slice(0, 3)}</span>
                             <span class="full">${t.name}</span>
                             <div class="bulk-actions">
                                 <button onclick="bulkMarkTopic('${t.id}', 'understood')">✓ All</button>
@@ -2028,7 +2829,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `student_progress_${new Date().toISOString().slice(0,10)}.csv`;
+            a.download = `student_progress_${new Date().toISOString().slice(0, 10)}.csv`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('CSV exported successfully', 'success');
@@ -2038,7 +2839,7 @@
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 try {
                     const text = e.target.result;
                     const lines = text.split('\n').filter(l => l.trim());
@@ -2116,7 +2917,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `student_progress_backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.download = `student_progress_backup_${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('JSON backup downloaded', 'success');
@@ -2126,7 +2927,7 @@
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 try {
                     const data = JSON.parse(e.target.result);
                     if (!data.students || !data.topics) {
@@ -2151,7 +2952,7 @@
             if (!confirm('⚠️ This will delete ALL data. Are you sure?')) return;
             if (!confirm('Really? All students and progress will be lost forever.')) return;
             state.students = [];
-            state.topics = [...DEFAULT_TOPICS];
+            ensureAllProgress();
             saveData();
             showToast('All data reset', 'warning');
         }
@@ -2328,12 +3129,12 @@
         }
 
         // Close modal on overlay click
-        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+        document.getElementById('modalOverlay').addEventListener('click', function (e) {
             if (e.target === this) closeModal();
         });
 
         // Close on Escape
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeModal();
         });
 
@@ -2360,7 +3161,6 @@
         // ════════════════════════════════════════════════════════════════
 
         loadData();
-        renderGrid();
 
         // If Supabase config exists, test connection on load
         const config = getSupabaseConfig();
@@ -2374,4 +3174,5 @@
     </script>
 
 </body>
+
 </html>
