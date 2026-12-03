@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>📊 Student Progress Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'"></script>
     <style>
         /* ── Reset & Base ── */
         *,
@@ -1184,10 +1185,64 @@
             font-size: 12px;
             color: #475569;
         }
+
+        /* ── School Connect / Login gate (shared Supabase project) ── */
+        body.tu-locked .app { display: none; }
+        /* ===== polish (matches the Library / Diary look) ===== */
+        body { background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); }
+        .container { border: 1px solid #e6e8f7; box-shadow: 0 14px 40px rgba(79, 70, 229, .12); }
+        .btn { transition: all .15s ease; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, .2); }
+        .btn-primary { background: linear-gradient(90deg, #6366f1, #4f46e5); border-color: transparent; }
+        body.tu-student .header-actions { justify-content: flex-start; }
+        .tu-gate { position: fixed; inset: 0; background: radial-gradient(circle at 30% 20%, #3b1a7a 0%, #2a0f5c 45%, #1a0b3d 100%); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px; font-family: system-ui, -apple-system, Roboto, sans-serif; }
+        .tu-gate.active { display: flex; }
+        .tu-card { background: rgba(30, 20, 80, .55); border: 1px solid rgba(255, 255, 255, .12); border-radius: 28px; padding: 34px 28px; width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0, 0, 0, .45); backdrop-filter: blur(14px); text-align: center; color: #fff; }
+        .tu-card > div:first-child { font-size: 64px !important; line-height: 1; }
+        .tu-card h2 { margin: 14px 0 6px; font-size: 30px; font-weight: 700; color: #fff; }
+        .tu-card p { margin: 0 0 26px; color: #a9a4d6; font-size: 16px; }
+        .tu-card label { display: block; text-align: left; font-size: 15px; font-weight: 600; color: #d6d3f5; margin: 10px 0 8px; }
+        .tu-card input { width: 100%; padding: 15px; border: 2px solid #6366f1; border-radius: 16px; font-size: 17px; box-sizing: border-box; outline: none; color: #0f172a; background: #fff; }
+        .tu-card button.tu-go { margin-top: 16px; width: 100%; padding: 15px; border: 0; border-radius: 16px; background: linear-gradient(90deg, #6366f1, #4f46e5); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; }
+        .tu-card button.tu-go:disabled { opacity: .6; cursor: wait; }
+        .tu-err { color: #fca5a5; font-size: 13px; margin-top: 10px; min-height: 16px; text-align: left; }
+        .tu-card a { color: #c7d2fe; font-size: 13px; cursor: pointer; text-decoration: underline; }
+        /* students come from the school database: manual add / import / delete are switched off */
+        /* students: read-only view of their own progress */
+        body.tu-student .header-actions button:not(.tu-keep), body.tu-student .toolbar .group:not(:last-child), body.tu-student .toolbar .group:last-child button,
+        body.tu-student .topics-panel-header button, body.tu-student #bottomActions, body.tu-student [onclick*="clearAllProgress"], body.tu-student [onclick*="resetAllData"], body.tu-student [onclick*="showSettings"] { display: none !important; }
+        body.tu-db [onclick*="showAddStudentModal"], body.tu-db [onclick*="showBulkAddModal"],         body.tu-db [onclick*="importJSONInput"], body.tu-db [onclick*="resetAllData"], body.tu-db [onclick*="deleteStudent"], body.tu-db [onclick*="undoDelete"] { display: none !important; }
     </style>
 </head>
 
-<body>
+<body class="tu-locked">
+
+    <!-- ─── SCHOOL CONNECT + LOGIN ─── -->
+    <div class="tu-gate" id="tuGateSchool">
+        <form class="tu-card" id="tuSchoolForm" autocomplete="off">
+            <div style="font-size:40px">🏫</div>
+            <h2>School Connect</h2>
+            <p>Enter your school code to continue</p>
+            <label for="tuCode">School Code</label>
+            <input id="tuCode" placeholder="e.g. DPSS" style="text-transform:uppercase" required />
+            <div class="tu-err" id="tuCodeErr"></div>
+            <button class="tu-go" id="tuCodeBtn" type="submit">Connect</button>
+        </form>
+    </div>
+    <div class="tu-gate" id="tuGateLogin">
+        <form class="tu-card" id="tuLoginForm">
+            <div style="font-size:40px">📊</div>
+            <h2>Sign in</h2>
+            <p id="tuSchoolName"></p>
+            <label for="tuEmail">Email</label>
+            <input id="tuEmail" type="email" placeholder="name@school.com" required />
+            <label for="tuPass">Password</label>
+            <input id="tuPass" type="password" placeholder="••••••••" required />
+            <div class="tu-err" id="tuLoginErr"></div>
+            <button class="tu-go" id="tuLoginBtn" type="submit">Sign In</button>
+            <p style="margin:14px 0 0"><a id="tuChange">Change school</a></p>
+        </form>
+    </div>
 
     <div class="app" id="app">
         <!-- ─── HEADER ─── -->
@@ -1203,6 +1258,8 @@
                 <button class="btn btn-outline btn-sm" onclick="document.getElementById('importInput').click()">📤
                     Import CSV</button>
                 <input type="file" id="importInput" accept=".csv" style="display:none" onchange="importCSV(event)" />
+                <button class="btn btn-outline btn-sm" id="importTopicsBtn" onclick="document.getElementById('importTopicsInput').click()">📚 Import Topics CSV</button>
+                <input type="file" id="importTopicsInput" accept=".csv" style="display:none" onchange="importTopicsCSV(event)" />
                 <button class="btn btn-success btn-sm" onclick="pushToSupabase()">☁️ Push to Supabase</button>
             </div>
         </header>
@@ -1255,10 +1312,22 @@
                 <select id="selectGrade" onchange="changeGradeSubject()">
                     <option value="10">Grade 10</option>
                     <option value="9">Grade 9</option>
+                    <option value="8">Grade 8</option>
+                    <option value="7">Grade 7</option>
+                    <option value="6">Grade 6</option>
+                    <option value="5">Grade 5</option>
+                    <option value="4">Grade 4</option>
+                    <option value="3">Grade 3</option>
+                    <option value="2">Grade 2</option>
+                    <option value="1">Grade 1</option>
                 </select>
                 <select id="selectSubject" onchange="changeGradeSubject()">
                     <option value="math">Math</option>
                     <option value="science">Science</option>
+                    <option value="english">English</option>
+                    <option value="hindi">Hindi</option>
+                    <option value="social">Social Science</option>
+                    <option value="computer">Computer</option>
                 </select>
                 <button class="btn btn-primary btn-sm" id="fetchTopicsBtn" onclick="fetchTopics()">🔄 Fetch Topics</button>
                 <button class="btn btn-outline btn-sm" onclick="showTopicStats()">📊 Topic Stats</button>
@@ -1355,6 +1424,48 @@
     <!-- ─── TOAST CONTAINER ─── -->
     <div class="toast-container" id="toastContainer"></div>
 
+    <script>
+/* Change-password dialog (same code in Ledger and Topic apps). Uses the app's own signed-in Supabase client. */
+window.schoolChangePassword = function (sb) {
+    if (!sb || !sb.auth) { alert('Sign in to the school database first.'); return; }
+    if (document.getElementById('scpOverlay')) return;
+    var st = 'width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font:14px system-ui,sans-serif';
+    var o = document.createElement('div'); o.id = 'scpOverlay';
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif';
+    o.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:12px;padding:22px;width:min(380px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.4)">' +
+        '<h3 style="margin:0 0 4px;font-size:18px">🔑 Change password</h3><p style="margin:0 0 12px;color:#64748b;font-size:13px">Use at least 8 characters.</p>' +
+        '<input id="scpCur" type="password" autocomplete="current-password" placeholder="Current password" style="' + st + '">' +
+        '<input id="scpNew" type="password" autocomplete="new-password" placeholder="New password" style="' + st + '">' +
+        '<input id="scpNew2" type="password" autocomplete="new-password" placeholder="Repeat new password" style="' + st + '">' +
+        '<div id="scpMsg" style="min-height:18px;font-size:13px;margin-bottom:8px"></div>' +
+        '<div style="display:flex;gap:8px"><button id="scpSave" style="flex:1;padding:10px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer">Save password</button>' +
+        '<button id="scpCancel" style="padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer">Cancel</button></div></div>';
+    document.body.appendChild(o);
+    var $ = function (id) { return document.getElementById(id); };
+    var msg = function (t, ok) { $('scpMsg').textContent = t; $('scpMsg').style.color = ok ? '#15803d' : '#dc2626'; };
+    $('scpCancel').onclick = function () { o.remove(); };
+    $('scpSave').onclick = async function () {
+        var cur = $('scpCur').value, p1 = $('scpNew').value, p2 = $('scpNew2').value;
+        if (!cur) return msg('Enter your current password.');
+        if (p1.length < 8) return msg('The new password must be at least 8 characters.');
+        if (p1 !== p2) return msg('The two new passwords do not match.');
+        if (p1 === cur) return msg('The new password must be different from the current one.');
+        var btn = $('scpSave'); btn.disabled = true; btn.textContent = 'Saving…';
+        try {
+            var u = await sb.auth.getUser();
+            if (u.error || !u.data || !u.data.user) throw new Error('Your session has expired. Please sign in again.');
+            var v = window.supabase.createClient(sb.supabaseUrl, sb.supabaseKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+            var chk = await v.auth.signInWithPassword({ email: u.data.user.email, password: cur });
+            if (chk.error) throw new Error('Your current password is not correct.');
+            try { await v.auth.signOut({ scope: 'local' }); } catch (e) { }   // 'local': never revoke the real session
+            var r = await sb.auth.updateUser({ password: p1 });
+            if (r.error) throw r.error;
+            msg('Password changed. Use it the next time you sign in.', true);
+            setTimeout(function () { o.remove(); }, 1600);
+        } catch (e) { msg(e.message || 'Could not change the password.'); btn.disabled = false; btn.textContent = 'Save password'; }
+    };
+};
+    </script>
     <script>
         // ════════════════════════════════════════════════════════════════
         //  DATA LAYER
@@ -1474,6 +1585,7 @@
                 const payload = await response.json();
                 saveToLocalStorage(payload);
                 applyTopics(payload);
+                if (window.tuSaveCatalog) window.tuSaveCatalog(payload);
                 showToast('Topics fetched successfully', 'success');
             } catch (error) {
                 console.error('Error fetching topics', error);
@@ -3026,6 +3138,61 @@
             reader.readAsText(file);
         }
 
+        // Minimal CSV parser (handles quoted fields with commas)
+        function parseCSVText(text) {
+            const rows = []; let row = [], cur = '', q = false;
+            text = String(text).replace(/^\uFEFF/, '');
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+                else if (c === '"') q = true;
+                else if (c === ',') { row.push(cur.trim()); cur = ''; }
+                else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur.trim()); cur = ''; if (row.some(x => x !== '')) rows.push(row); row = []; }
+                else cur += c;
+            }
+            row.push(cur.trim()); if (row.some(x => x !== '')) rows.push(row);
+            return rows;
+        }
+
+        // Topics CSV:  ChapterNumber,ChapterName,Subtopic   -> replaces the topic list of the selected grade/subject
+        function importTopicsCSV(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const rows = parseCSVText(e.target.result);
+                    if (rows.length < 2) { showToast('Topics CSV needs a header row and at least one topic', 'error'); return; }
+                    const h = rows[0].map(x => x.toLowerCase().replace(/[^a-z]/g, ''));
+                    const iN = h.indexOf('chapternumber'), iC = h.indexOf('chaptername'), iS = h.findIndex(x => x === 'subtopic' || x === 'topic' || x === 'name');
+                    if (iC < 0 || iS < 0) { showToast('Topics CSV needs the columns: ChapterNumber, ChapterName, Subtopic', 'error'); return; }
+                    const iG = h.indexOf('grade'), iJ = h.indexOf('subject');
+                    const SUBJ = ['math', 'science', 'english', 'hindi', 'social', 'computer'];
+                    const groups = {};
+                    for (const r of rows.slice(1)) {
+                        if (!r[iS]) continue;
+                        let g = state.selectedGrade, sj = state.selectedSubject;
+                        if (iG >= 0 && iJ >= 0) { g = String(parseInt(String(r[iG]).replace(/\D/g, ''), 10) || ''); sj = String(r[iJ] || '').toLowerCase().trim(); }
+                        if (!g || SUBJ.indexOf(sj) < 0) { showToast('Row "' + r[iS] + '": Grade must be 1-10 and Subject one of ' + SUBJ.join(', '), 'error'); return; }
+                        (groups[g + '_' + sj] = groups[g + '_' + sj] || []).push({ chapterNumber: iN >= 0 ? (Number(r[iN]) || 0) : 0, chapterName: r[iC] || 'Untitled Chapter', subtopic: r[iS] });
+                    }
+                    const keys = Object.keys(groups);
+                    const payload = [].concat.apply([], keys.map(k => groups[k]));
+                    if (!payload.length) { showToast('No topics found in the CSV', 'error'); return; }
+                    keys.forEach(k => { try { localStorage.setItem('topics_' + k, JSON.stringify(groups[k])); } catch (_) { } });
+                    const cur = state.selectedGrade + '_' + state.selectedSubject;
+                    if (groups[cur]) applyTopics(groups[cur]); else changeGradeSubject();
+                    if (window.tuPublishCatalog) window.tuPublishCatalog(groups);
+                    showToast('Loaded ' + payload.length + ' topics for ' + keys.length + ' class/subject list(s)', 'success');
+                    event.target.value = '';
+                    return;
+                    showToast('Loaded ' + payload.length + ' topics for Grade ' + state.selectedGrade + ' · ' + state.selectedSubject, 'success');
+                } catch (err) { showToast('Error importing topics: ' + err.message, 'error'); }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
         // ─── JSON Backup ───
 
         function exportJSON() {
@@ -3333,6 +3500,260 @@
         console.log(`👥 ${state.students.length} students, 📚 ${state.topics.length} topics`);
     </script>
 
+    <script>
+        // ════════════════════════════════════════════════════════════════
+        //  SHARED SCHOOL DATABASE: School Code -> Login -> students from Supabase -> progress saved back
+        //  (same Supabase project as Timetable, Diary, Ledger and Library; only the publishable key is used)
+        // ════════════════════════════════════════════════════════════════
+        (function () {
+            const CFG = { url: 'https://lntvobybgpnsixyxigku.supabase.co', key: 'sb_publishable_2Z_SZDYa5ohZ_KKIskcXSQ_ZfppUo4r' };
+            let myRole = null;
+            const STAFF = ['teacher', 'hod', 'principal', 'vice_principal', 'admin', 'super_admin'];
+            const $ = id => document.getElementById(id);
+            let sb = null, schoolCode = '', synced = {}, timer = null, syncing = false;
+
+            const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+            const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+            const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { } };
+            const show = id => { ['tuGateSchool', 'tuGateLogin'].forEach(g => $(g).classList.toggle('active', g === id)); };
+
+            function newClient(persist) {
+                if (!window.supabase) throw new Error('Could not load the Supabase library. Check your internet connection and reload.');
+                return persist
+                    ? window.supabase.createClient(CFG.url, CFG.key, { auth: { storageKey: 'school-auth', persistSession: true, autoRefreshToken: true } })
+                    : window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+            }
+            async function lookup(code) {
+                const { data, error } = await newClient(false).rpc('school_lookup', { p_code: String(code || '').trim().toUpperCase() });
+                if (error) throw error;
+                return data && data[0] ? data[0] : null;
+            }
+            function clean(p) { const o = {}; Object.keys(p || {}).sort().forEach(k => { if (p[k]) o[k] = p[k]; }); return o; }
+
+            function lock() { document.body.classList.add('tu-locked'); document.body.classList.remove('tu-db'); }
+            async function resetSchool() {
+                try { if (sb) await sb.auth.signOut(); } catch (e) { }
+                ['school-code', 'school-name', 'school-auth', STORAGE_KEY].forEach(lsDel);
+                location.reload();
+            }
+
+            async function loadStudents() {
+                const { data, error } = await sb.from('students').select('admission_number,name,class,section,topic_progress')
+                    .eq('is_active', true).order('class').order('section').order('name').limit(2000);
+                if (error) throw error;
+                state.students = (data || []).map(r => ({
+                    id: r.admission_number, admissionNumber: r.admission_number, class: String(r.class || ''), section: r.section || '',
+                    name: r.name, progress: Object.assign({}, r.topic_progress || {})
+                }));
+                synced = {};
+                state.students.forEach(s => { synced[s.id] = JSON.stringify(clean(s.progress)); });
+                ensureAllProgress();
+                updateUI();
+            }
+
+            // Topic lists are shared through the school database so students see the same topics as their teachers.
+            async function syncCatalog() {
+                try {
+                    const r = await sb.rpc('get_topic_catalog');
+                    if (!r.error && r.data && typeof r.data === 'object') {
+                        Object.keys(r.data).forEach(k => { try { localStorage.setItem('topics_' + k, JSON.stringify(r.data[k])); } catch (e) { } });
+                    }
+                } catch (e) { }
+                if (myRole === 'student' && state.students[0]) {   // open the student's own class
+                    const g = String(parseInt(state.students[0].class, 10) || ''), sel = $('selectGrade');
+                    if (g && sel && [...sel.options].some(o => o.value === g)) { state.selectedGrade = g; sel.value = g; try { localStorage.setItem('selectedGrade', g); } catch (e) { } }
+                }
+                changeGradeSubject();
+                if (!state.topics.length && myRole === 'student') { try { await fetchTopics(); } catch (e) { } }
+            }
+            const MANAGERS = ['principal', 'vice_principal', 'admin', 'super_admin'];
+            window.tuPublishCatalog = async function (groups) {
+                if (!sb || !MANAGERS.includes(myRole)) return;
+                let ok = 0, bad = 0, msg = '';
+                for (const k of Object.keys(groups)) {
+                    const r = await sb.rpc('save_topic_catalog', { p_key: k, p_topics: groups[k] });
+                    if (r.error) { bad++; msg = r.error.message; } else ok++;
+                }
+                if (bad) showToast('Could not publish ' + bad + ' list(s): ' + msg, 'error');
+                else showToast('Published ' + ok + ' topic list(s) to all teachers and students', 'success');
+            };
+            window.tuSaveCatalog = async function (payload) {
+                if (!sb || !MANAGERS.includes(myRole)) return;
+                const g = {}; g[state.selectedGrade + '_' + state.selectedSubject] = payload;
+                return window.tuPublishCatalog(g);
+            };
+            // Teachers see only the grades/subjects/classes they teach (from the timetable); students see only their own grade.
+            const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
+            const SUBJ_MAP = [[/math/i, 'math'], [/science/i, 'science'], [/english/i, 'english'], [/hindi/i, 'hindi'], [/social/i, 'social'], [/comput|csc/i, 'computer']];
+            const gradeNum = c => { c = String(c || '').toUpperCase().replace(/^CLASS/, '').trim(); return ROMAN[c] || parseInt(c, 10) || 0; };
+            let allowed = null;   // { 'grade_subject': true }
+            async function loadTeacherScope() {
+                const r = await sb.from('timetable').select('class_section,subject').eq('row_kind', 'period').eq('status', 'master').not('teacher_id', 'is', null).limit(3000);
+                if (r.error || !r.data || !r.data.length) return null;
+                const a = { pairs: {}, classes: {} };
+                r.data.forEach(x => {
+                    const m = String(x.class_section || '').toUpperCase().replace(/^CLASS\s*/, '').split(/[-\s]+/);
+                    const g = gradeNum(m[0]), sec = (m[1] || '').replace(/[^A-Z0-9]/g, '');
+                    const sm = SUBJ_MAP.find(z => z[0].test(x.subject || ''));
+                    if (!g) return;
+                    a.classes[g + sec] = true;
+                    if (sm) a.pairs[g + '_' + sm[1]] = true;
+                });
+                return a;
+            }
+            function applyScope() {
+                const gs = $('selectGrade'), ss = $('selectSubject'); if (!gs || !ss) return;
+                const pairs = allowed ? allowed.pairs : null;
+                [...gs.options].forEach(o => { const ok = !pairs || Object.keys(pairs).some(k => k.split('_')[0] === o.value); o.hidden = !ok; o.disabled = !ok; });
+                if (gs.selectedOptions[0] && gs.selectedOptions[0].disabled) { const f = [...gs.options].find(o => !o.disabled); if (f) gs.value = f.value; }
+                [...ss.options].forEach(o => { const ok = !pairs || !!pairs[gs.value + '_' + o.value]; o.hidden = !ok; o.disabled = !ok; });
+                if (ss.selectedOptions[0] && ss.selectedOptions[0].disabled) { const f = [...ss.options].find(o => !o.disabled); if (f) ss.value = f.value; }
+            }
+            const _cgs = window.changeGradeSubject;
+            window.changeGradeSubject = function () { if (allowed) applyScope(); return _cgs.apply(this, arguments); };
+            const _setProgress = window.setProgress;
+            // Student taps "understood" / "needs help": saved to the school database and the subject teacher(s) are notified in their Diary.
+            window.setProgress = async function (studentId, topicId, value) {
+                if (myRole !== 'student') return _setProgress.apply(this, arguments);
+                const st = state.students.find(x => x.id === studentId); if (!st) return;
+                const prev = st.progress[topicId] || null, next = prev === value ? null : value;
+                st.progress[topicId] = next; renderGrid(); updateStats();
+                const topic = state.topics.find(t => t.id === topicId);
+                const r = await sb.rpc('student_set_topic_status', { p_subject: state.selectedSubject, p_topic_id: topicId, p_topic_name: topic ? topic.name : topicId, p_status: next });
+                if (r.error) { st.progress[topicId] = prev; renderGrid(); updateStats(); showToast('Could not save: ' + r.error.message, 'error'); return; }
+                synced[st.id] = JSON.stringify(clean(st.progress));
+                const n = r.data && r.data.notified;
+                showToast(next === null ? 'Mark removed' : (n ? 'Saved — your teacher has been notified' : 'Saved (no teacher is assigned to this subject for your class yet)'), 'success');
+            };
+
+            async function enter(session) {
+                const uid = session.user.id;
+                const m = await sb.rpc('verify_school_membership', { p_code: schoolCode });
+                if (m.error || m.data !== true) throw new Error('This account does not belong to school ' + schoolCode + '. Use the correct school code.');
+                const u = await sb.from('users').select('role,name,is_active').eq('id', uid).maybeSingle();
+                if (u.error || !u.data) throw new Error('No school profile is linked to this account. Contact your administrator.');
+                if (!u.data.is_active) throw new Error('This account has been deactivated. Contact your principal.');
+                if (!STAFF.includes(u.data.role) && u.data.role !== 'student') throw new Error('Your role (' + u.data.role + ') does not have access to this app.');
+                myRole = u.data.role; document.body.classList.toggle('tu-student', myRole === 'student');
+                const isMgr = MANAGERS.includes(myRole);
+                ['importTopicsBtn', 'fetchTopicsBtn'].forEach(id => { const b = $(id); if (b && !isMgr) b.style.display = 'none'; });
+                if (myRole === 'teacher' || myRole === 'hod') {
+                    try { allowed = await loadTeacherScope(); } catch (e) { allowed = null; }
+                    if (!allowed) showToast('No classes are assigned to you in the timetable yet, so all topics are shown.', 'warning');
+                }
+                await loadStudents();
+                if (allowed) state.students = state.students.filter(s => allowed.classes[gradeNum(s.class) + String(s.section || '').toUpperCase().replace(/[^A-Z0-9]/g, '')]);
+                if (allowed) { applyScope(); updateUI(); }
+                await syncCatalog();
+                if (myRole === 'student') { const gs = $('selectGrade'); if (gs) gs.disabled = true; }
+                document.body.classList.remove('tu-locked'); document.body.classList.add('tu-db');
+                ['tuGateSchool', 'tuGateLogin'].forEach(g => $(g).classList.remove('active'));
+                const hdr = document.querySelector('.header-actions');
+                if (hdr && !$('tuSchoolBadge')) {
+                    const b = document.createElement('span'); b.className = 'badge'; b.id = 'tuSchoolBadge'; b.textContent = '🏫 ' + (lsGet('school-name') || schoolCode) + ' · ' + (u.data.name || session.user.email);
+                    hdr.insertBefore(b, hdr.firstChild);
+                    const pwb = document.createElement('button'); pwb.className = 'btn btn-outline btn-sm tu-keep'; pwb.textContent = '🔑 Change password'; pwb.onclick = () => schoolChangePassword(sb); hdr.appendChild(pwb);
+                    const o = document.createElement('button'); o.className = 'btn btn-outline btn-sm tu-keep'; o.textContent = 'Sign out / change school'; o.onclick = resetSchool; hdr.appendChild(o);
+                }
+                const card = document.querySelector('.settings-panel .card'); if (card) card.style.display = 'none';   // URL/key are fixed for the school
+                document.querySelectorAll('.header-actions button').forEach(btn => { if ((btn.getAttribute('onclick') || '').includes('pushToSupabase')) btn.textContent = '☁️ Sync now'; });
+            }
+
+            async function syncNow(manual) {
+                if (!sb || syncing) return;
+                syncing = true; let ok = 0, fail = 0, lastErr = '';
+                try {
+                    for (const s of state.students) {
+                        const cur = JSON.stringify(clean(s.progress));
+                        if (cur === synced[s.id]) continue;
+                        const { error } = await sb.rpc('save_student_topic_progress', { p_admission: s.admissionNumber, p_progress: clean(s.progress) });
+                        if (error) { fail++; lastErr = error.message; } else { ok++; synced[s.id] = cur; }
+                    }
+                } finally { syncing = false; }
+                if (fail) showToast('⚠️ Could not save ' + fail + ' student(s): ' + lastErr, 'error');
+                else if (manual) showToast(ok ? '✅ Saved progress of ' + ok + ' student(s) to the school database' : 'Everything is already saved', 'success');
+            }
+
+            // wrap the original functions
+            const _saveData = saveData;
+            saveData = function () { _saveData(); if (sb) { clearTimeout(timer); timer = setTimeout(() => syncNow(false), 700); } };
+            pushToSupabase = function () { return syncNow(true); };
+            const dbOnly = (name) => { const orig = window[name]; window[name] = function () { if (sb) { showToast('Students come from the school database (managed in Ledger / Library). They cannot be added or removed here.', 'warning'); return; } return orig.apply(this, arguments); }; };
+            ['addStudent', 'deleteStudent', 'importJSON', 'resetAllData', 'undoDelete'].forEach(n => { if (typeof window[n] === 'function') dbOnly(n); });
+
+            // Progress CSV in school-database mode: students are NOT created here; rows are matched to existing students by AdmissionNumber.
+            const _importCSV = window.importCSV;
+            window.importCSV = function (event) {
+                if (!sb) return _importCSV(event);
+                const file = event.target.files[0]; if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        const rows = parseCSVText(e.target.result);
+                        if (rows.length < 2) { showToast('CSV needs a header row and at least one student row', 'error'); return; }
+                        const head = rows[0], iA = head.indexOf('AdmissionNumber');
+                        if (iA < 0) { showToast('CSV needs an AdmissionNumber column (students are matched by it)', 'error'); return; }
+                        const byName = {}; state.topics.forEach(t => { byName[t.name.toLowerCase()] = t.id; byName[t.id] = t.id; });
+                        const cols = head.map((h, i) => ({ i, id: byName[h.toLowerCase()] })).filter(c => c.id);
+                        if (!cols.length) { showToast('No column matches a loaded topic. Load the topics first (Fetch Topics / Import Topics CSV).', 'error'); return; }
+                        let matched = 0, missing = [], marks = 0;
+                        for (const r of rows.slice(1)) {
+                            const st = state.students.find(x => x.admissionNumber === r[iA]);
+                            if (!st) { if (r[iA]) missing.push(r[iA]); continue; }
+                            matched++;
+                            for (const c of cols) { const v = (r[c.i] || '').toLowerCase(); if (v === 'understood' || v === 'needs-help') { st.progress[c.id] = v; marks++; } }
+                        }
+                        saveData(); renderGrid(); updateStats();
+                        showToast('Updated ' + matched + ' students (' + marks + ' ratings)' + (missing.length ? ' · not found: ' + missing.slice(0, 5).join(', ') : ''), missing.length ? 'warning' : 'success');
+                    } catch (err) { showToast('Error importing CSV: ' + err.message, 'error'); }
+                    event.target.value = '';
+                };
+                reader.readAsText(file);
+            };
+
+            // ── screens ──
+            async function afterCode(found) {
+                schoolCode = found.code; lsSet('school-code', found.code); lsSet('school-name', found.name);
+                $('tuSchoolName').textContent = found.name + ' (' + found.code + ')';
+                sb = newClient(true); show('tuGateLogin'); $('tuEmail').focus();
+            }
+            $('tuSchoolForm').addEventListener('submit', async ev => {
+                ev.preventDefault(); const btn = $('tuCodeBtn'); btn.disabled = true; btn.textContent = 'Connecting...'; $('tuCodeErr').textContent = '';
+                try {
+                    const found = await lookup($('tuCode').value);
+                    if (!found) $('tuCodeErr').innerHTML = 'School not found.<br>Please verify the code provided by your school administrator.';
+                    else await afterCode(found);
+                } catch (e) { $('tuCodeErr').textContent = 'Could not connect: ' + e.message; }
+                btn.disabled = false; btn.textContent = 'Connect';
+            });
+            $('tuLoginForm').addEventListener('submit', async ev => {
+                ev.preventDefault(); const btn = $('tuLoginBtn'); btn.disabled = true; btn.textContent = 'Signing in...'; $('tuLoginErr').textContent = '';
+                try {
+                    const { data, error } = await sb.auth.signInWithPassword({ email: $('tuEmail').value.trim(), password: $('tuPass').value });
+                    if (error) throw new Error(/Invalid login credentials/i.test(error.message) ? 'Incorrect email or password.' : error.message);
+                    await enter(data.session || (await sb.auth.getSession()).data.session);
+                } catch (e) {
+                    try { await sb.auth.signOut(); } catch (x) { }
+                    $('tuLoginErr').textContent = e.message; lock();
+                }
+                btn.disabled = false; btn.textContent = 'Sign In';
+            });
+            $('tuChange').addEventListener('click', resetSchool);
+
+            (async function boot() {
+                lock();
+                const saved = lsGet('school-code');
+                if (!saved) { show('tuGateSchool'); return; }
+                try {
+                    const found = await lookup(saved);
+                    if (!found) { ['school-code', 'school-name'].forEach(lsDel); show('tuGateSchool'); return; }
+                    await afterCode(found);
+                    const { data } = await sb.auth.getSession();
+                    if (data && data.session) { try { await enter(data.session); } catch (e) { $('tuLoginErr').textContent = e.message; try { await sb.auth.signOut(); } catch (x) { } lock(); show('tuGateLogin'); } }
+                } catch (e) { show('tuGateSchool'); $('tuCodeErr').textContent = 'Could not connect: ' + e.message; }
+            })();
+        })();
+    </script>
 </body>
 
 </html>
